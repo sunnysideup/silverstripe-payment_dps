@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\PaymentDps\Control;
 
+use Sunnysideup\PaymentDps\Thirdparty\PxPayResponse;
 use Psr\Log\LoggerInterface;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
@@ -96,7 +97,7 @@ class DpsPxPayPaymentHandler extends Controller
      * Compares the amount and currency reported by the gateway with the stored payment.
      * (2 decimals).
      *
-     * @param \Sunnysideup\PaymentDps\Thirdparty\PxPayResponse $response
+     * @param PxPayResponse $response
      * @param DpsPxPayPayment                                     $payment
      */
     protected function responseMatchesPayment($response, $payment): bool
@@ -130,7 +131,7 @@ class DpsPxPayPaymentHandler extends Controller
      * The gateway reports a success, but not for the amount / currency we expected:
      * do not mark the payment as successful, leave it for a human to look at.
      *
-     * @param \Sunnysideup\PaymentDps\Thirdparty\PxPayResponse $response
+     * @param PxPayResponse $response
      * @param DpsPxPayPayment                                     $payment
      */
     protected function refuseMismatchedResponse($response, $payment)

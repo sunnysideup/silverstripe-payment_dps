@@ -10,7 +10,6 @@ use SilverStripe\Forms\LiteralField;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Security;
 use SilverStripe\View\Requirements;
-use Sunnysideup\Ecommerce\Forms\OrderForm;
 use Sunnysideup\Ecommerce\Model\Money\EcommercePayment;
 use Sunnysideup\Ecommerce\Model\Order;
 use Sunnysideup\Ecommerce\Money\Payment\PaymentResults\EcommercePaymentFailure;
@@ -124,12 +123,8 @@ class DpsPxPayStoredPayment extends DpsPxPayPayment
         if (EcommercePayment::SUCCESS_STATUS === $this->Status) {
             return EcommercePaymentSuccess::create();
         }
-        if (! isset($data['DPSUseStoredCard'])) {
-            $data['DPSUseStoredCard'] = null;
-        }
-        if (! isset($data['DPSStoreCard'])) {
-            $data['DPSStoreCard'] = null;
-        }
+        $data['DPSUseStoredCard'] ??= null;
+        $data['DPSStoreCard'] ??= null;
         // the amount always comes from the stored payment, never from the (client controlled) form data.
         $amount = (float) $this->Amount->Amount;
         if ($amount <= 0) {
@@ -285,7 +280,7 @@ class DpsPxPayStoredPayment extends DpsPxPayPayment
             if ('open' === $xmlElement['type']) {
                 if (array_key_exists('attributes', $xmlElement)) {
                     $arrayValues = array_values($xmlElement['attributes']);
-                    list($level[$xmlElement['level']]) = $arrayValues;
+                    [$level[$xmlElement['level']]] = $arrayValues;
                 } else {
                     $level[$xmlElement['level']] = $xmlElement['tag'];
                 }
@@ -299,7 +294,7 @@ class DpsPxPayStoredPayment extends DpsPxPayPayment
                     }
                     $target = &$target[$key];
                 }
-                $target[$xmlElement['tag']] = array_key_exists('value', $xmlElement) ? $xmlElement['value'] : null;
+                $target[$xmlElement['tag']] = $xmlElement['value'] ?? null;
                 unset($target);
             }
         }

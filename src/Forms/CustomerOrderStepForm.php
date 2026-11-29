@@ -2,6 +2,8 @@
 
 namespace Sunnysideup\PaymentDps\Forms;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Forms\CurrencyField;
@@ -12,8 +14,6 @@ use SilverStripe\Forms\HeaderField;
 use SilverStripe\Forms\HiddenField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\ORM\ValidationResult;
 use Sunnysideup\Ecommerce\Api\Sanitizer;
 use Sunnysideup\Ecommerce\Model\Order;
 use Sunnysideup\PaymentDps\Model\Process\OrderStepAmountConfirmed;
@@ -21,7 +21,7 @@ use Sunnysideup\PaymentDps\Model\Process\OrderStepAmountConfirmedLog;
 
 class CustomerOrderStepForm extends Form
 {
-    private const SESSION_KEY_ORDER_IDS = 'CustomerOrderStepFormOrderIDs';
+    private const string SESSION_KEY_ORDER_IDS = 'CustomerOrderStepFormOrderIDs';
 
     /**
      * @param string $name
@@ -69,7 +69,7 @@ class CustomerOrderStepForm extends Form
         if (! OrderStepAmountConfirmedLog::has_been_confirmed($order)) {
             $actions->push(new FormAction('confirmamount', 'Confirm Amount'));
         }
-        $validator = RequiredFields::create($requiredFields);
+        $validator = RequiredFieldsValidator::create($requiredFields);
         parent::__construct($controller, $name, $fields, $actions, $validator);
 
         //extension point
@@ -111,7 +111,7 @@ class CustomerOrderStepForm extends Form
                 if ($order && ! $this->mayConfirmOrder($order)) {
                     $order = null;
                 }
-                if ($order instanceof \Sunnysideup\Ecommerce\Model\Order) {
+                if ($order instanceof Order) {
                     if (OrderStepAmountConfirmedLog::is_locked_out($order)) {
                         $form->sessionMessage('Sorry, you can only try three times per day', 'bad');
                     } else {
@@ -132,7 +132,7 @@ class CustomerOrderStepForm extends Form
                 }
             }
         }
-        if (! $order instanceof \Sunnysideup\Ecommerce\Model\Order) {
+        if (! $order instanceof Order) {
             $validationResult->addFieldError('AmountPaid', _t('OrderForm.COULDNOTPROCESSPAYMENT', 'Sorry, we could not find the Order for payment.'), 'bad');
         }
         $form->setSessionValidationResult($validationResult);

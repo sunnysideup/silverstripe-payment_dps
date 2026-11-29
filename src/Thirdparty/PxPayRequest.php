@@ -2,6 +2,8 @@
 
 namespace Sunnysideup\PaymentDps\Thirdparty;
 
+use RuntimeException;
+
 //******************************************************************************
 //* Name          : PxPayCurl.inc.php
 //* Description   : Classes used interact with the PxPay interface using PHP with the cURL extension installed
@@ -11,11 +13,9 @@ namespace Sunnysideup\PaymentDps\Thirdparty;
 //* Author          : Payment Express DevSupport
 //******************************************************************************
 // Use this class to parse an XML document
-
 //******************************************************************************
 // Class for PxPay request messages.
 //******************************************************************************
-
 class PxPayRequest extends PxPayMessage
 {
     public $UrlFail;
@@ -109,7 +109,7 @@ class PxPayRequest extends PxPayMessage
         }
 
         if ('' !== $msg) {
-            trigger_error($msg, E_USER_ERROR);
+            throw new RuntimeException($msg);
 
             return false;
         }

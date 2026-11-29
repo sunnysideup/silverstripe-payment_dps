@@ -2,12 +2,12 @@
 
 namespace Sunnysideup\PaymentDps;
 
+use Exception;
 use SilverStripe\Core\Convert;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\LiteralField;
 use SimpleXMLElement;
-use Sunnysideup\Ecommerce\Forms\OrderForm;
 use Sunnysideup\Ecommerce\Model\Money\EcommercePayment;
 use Sunnysideup\Ecommerce\Model\Order;
 use Sunnysideup\Ecommerce\Money\Payment\PaymentResults\EcommercePaymentFailure;
@@ -253,7 +253,7 @@ class DpsPxPost extends EcommercePayment
 
         try {
             $params = new SimpleXMLElement($result);
-        } catch (\Exception $exception) {
+        } catch (Exception) {
             $this->Status = EcommercePayment::FAILURE_STATUS;
             $this->Message = 'The payment gateway returned an invalid response.';
             $this->write();

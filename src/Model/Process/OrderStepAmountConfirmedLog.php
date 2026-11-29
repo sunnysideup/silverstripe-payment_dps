@@ -94,7 +94,7 @@ class OrderStepAmountConfirmedLog extends OrderStatusLog
         DB::prepared_query(
             'UPDATE "OrderStatusLog" SET "ClassName" = ? WHERE "ClassName" = ?',
             [
-                'Sunnysideup\\PaymentDps\\Model\\Process\\OrderStepAmountConfirmedLog',
+                OrderStepAmountConfirmedLog::class,
                 'Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmedLog',
             ]
         );

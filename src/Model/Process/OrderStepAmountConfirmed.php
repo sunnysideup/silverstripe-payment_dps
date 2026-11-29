@@ -242,7 +242,7 @@ class OrderStepAmountConfirmed extends OrderStep implements OrderStepInterface
         DB::prepared_query(
             'UPDATE "OrderStep" SET "ClassName" = ? WHERE "ClassName" = ?',
             [
-                'Sunnysideup\\PaymentDps\\Model\\Process\\OrderStepAmountConfirmed',
+                OrderStepAmountConfirmed::class,
                 'Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmed',
             ]
         );
