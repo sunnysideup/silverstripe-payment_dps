@@ -247,11 +247,13 @@ class OrderStepAmountConfirmed extends OrderStep implements OrderStepInterface
     public function requireDefaultRecords()
     {
         parent::requireDefaultRecords();
-        DB::query('
-            UPDATE "OrderStep"
-            SET "ClassName" = \'' . addslashes(OrderStepAmountConfirmed::class) . '\'
-            WHERE "ClassName" = \'' . addslashes('Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmed') . '\'
-        ');
+        DB::prepared_query(
+            'UPDATE "OrderStep" SET "ClassName" = ? WHERE "ClassName" = ?',
+            [
+                OrderStepAmountConfirmed::class,
+                'Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmed',
+            ]
+        );
     }
 
     /**

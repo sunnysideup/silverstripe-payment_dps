@@ -136,7 +136,7 @@ class PxPayMessage
 
         $xml = '<GenerateRequest>';
         foreach ($arr as $key => $value) {
-            $xml .= sprintf('<%s>%s</%s>', $key, $value, $key);
+            $xml .= sprintf('<%s>%s</%s>', $key, htmlspecialchars((string) $value, ENT_XML1 | ENT_QUOTES, 'UTF-8'), $key);
         }
 
         return $xml . '</GenerateRequest>';

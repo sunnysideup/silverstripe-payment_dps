@@ -53,12 +53,12 @@ class OrderStepAmountConfirmedLog extends OrderStatusLog
         $count = OrderStepAmountConfirmedLog::get()->filter(
             [
                 'OrderID' => $order->ID,
-                'Created:GreaterThan' => date('Y-m-d h:i', strtotime('1 day')),
+                'Created:GreaterThan' => date('Y-m-d H:i:s', strtotime('-1 day')),
             ]
         )->count();
         $max = Config::inst()->get(OrderStepAmountConfirmedLog::class, 'maximum_payment_attempts_per_day');
 
-        return $count > $max;
+        return $count >= $max;
     }
 
     public static function test_answer(Order $order, float $answer): bool
@@ -97,11 +97,13 @@ class OrderStepAmountConfirmedLog extends OrderStatusLog
     public function requireDefaultRecords()
     {
         parent::requireDefaultRecords();
-        DB::query('
-            UPDATE "OrderStatusLog"
-            SET "ClassName" = \'' . addslashes(OrderStepAmountConfirmedLog::class) . '\'
-            WHERE "ClassName" = \'' . addslashes('Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmedLog') . '\'
-        ');
+        DB::prepared_query(
+            'UPDATE "OrderStatusLog" SET "ClassName" = ? WHERE "ClassName" = ?',
+            [
+                OrderStepAmountConfirmedLog::class,
+                'Sunnysideup\\PaymentDps\\Forms\\Process\\OrderStepAmountConfirmedLog',
+            ]
+        );
     }
 
     protected static function is_right_step($orderStep): bool
