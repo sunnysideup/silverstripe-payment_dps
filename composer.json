@@ -23,7 +23,9 @@
         }
     ],
     "require": {
-        "silverstripe/recipe-cms": "^6.0"
+        "php": "^8.3",
+        "silverstripe/recipe-cms": "^6.0",
+        "sunnysideup/ecommerce": "^6.0"
     },
     "extra": {
         "expose": [
@@ -36,17 +38,6 @@
             "Sunnysideup\\PaymentDps\\": "src/"
         }
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/oscarholt/silverstripe-ecommerce.git"
-        }
-    ],
-    "yet-to-update": {
-        "sunnysideup/ecommerce": {
-            "section": "require",
-            "current": "^5.0-dev",
-            "reason": "no-compatible-stable-release"
-        }
-    }
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
