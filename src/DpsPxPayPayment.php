@@ -126,7 +126,7 @@ class DpsPxPayPayment extends EcommercePayment
         $currency = $this->Amount->Currency;
         //if amout has been pre-set, use this
         $amount = $this->Amount->Amount;
-        if ($order && $order->exists()) {
+        if ($order instanceof Order && $order->exists()) {
             //amount may need to be adjusted to total outstanding
             //or amount may not have been set yet
             $amount = $order->TotalOutstanding();

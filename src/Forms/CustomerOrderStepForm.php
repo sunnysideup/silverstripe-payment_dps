@@ -110,7 +110,7 @@ class CustomerOrderStepForm extends Form
             $orderID = intval($data['OrderID']);
             if ($orderID !== 0) {
                 $order = Order::get_order_cached((int) $orderID);
-                if ($order && ! $this->mayConfirmOrder($order)) {
+                if ($order instanceof Order && ! $this->mayConfirmOrder($order)) {
                     $order = null;
                 }
                 if ($order instanceof Order) {
