@@ -1,43 +1,43 @@
 {
-    "name": "sunnysideup/payment_dps",
-    "type": "silverstripe-vendormodule",
-    "description": "Add DPS payment, including 'store credit card' to your silverstripe e-commerce and payment modules.",
-    "keywords": [
-        "Silverstripe-CMS",
-        "CMS",
-        "Silverstripe",
-        "ecommerce",
-        "e-commerce",
-        "shop",
-        "dps",
-        "dps payment",
-        "payment with dps",
-        "pxpay"
-    ],
-    "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Nicolaas Francken",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "silverstripe/recipe-cms": "^6.0",
-        "sunnysideup/ecommerce": "^6.0"
-    },
-    "extra": {
-        "expose": [
-            "client/javascript",
-            "client/images"
-        ]
-    },
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\PaymentDps\\": "src/"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+  "name": "sunnysideup/payment_dps",
+  "type": "silverstripe-vendormodule",
+  "description": "Add DPS payment, including 'store credit card' to your silverstripe e-commerce and payment modules.",
+  "keywords": [
+    "Silverstripe-CMS",
+    "CMS",
+    "Silverstripe",
+    "ecommerce",
+    "e-commerce",
+    "shop",
+    "dps",
+    "dps payment",
+    "payment with dps",
+    "pxpay"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Nicolaas Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
+    }
+  ],
+  "require": {
+    "silverstripe/recipe-cms": "^6.0",
+    "sunnysideup/ecommerce": "^6.0",
+    "silverstripe/framework": "^6.3.10"
+  },
+  "extra": {
+    "expose": [
+      "client/javascript",
+      "client/images"
+    ]
+  },
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\PaymentDps\\": "src/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
