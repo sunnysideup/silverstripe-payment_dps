@@ -8,13 +8,40 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/payment_dps/d/monthly)](https://packagist.org/packages/sunnysideup/payment_dps)
 
 
-## Documentation
+## TL;DR
 
+Set up payment through DPS (hosted or non-hosted)
 
+### Developers
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/payment_dps/classes.xhtml)
+Nicolaas Francken [at] sunnysideup.co.nz
+
+### Documentation
+
+Please contact author for more details.
+
+Any bug reports and/or feature requests will be
+looked at
+
+We are also very happy to provide personalised support
+for this module in exchange for a small donation.
+
+### Project Home
+
+See http://code.google.com/p/silverstripe-ecommerce
+
+### Demo
+
+See http://www.silverstripe-ecommerce.com
+
+### Installation Instructions
+
+1. Find out how to add modules to SS and add module as per usual.
+
+2. Review configs and add entries to app/_config/config.yml
+(or similar) as necessary.
+In the _config/ folder of this module
+you can usually find some examples of config options (if any).
 
 
 ## Requirements
