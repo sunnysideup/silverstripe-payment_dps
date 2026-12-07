@@ -1,4 +1,4 @@
-SilverStripe\ORM\DatabaseAdmin:
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     DpsPxPayPayment_Handler: Sunnysideup\PaymentDps\Control\DpsPxPayPaymentHandler
     DpsPxPayStoredPayment_Handler: Sunnysideup\PaymentDps\Control\DpsPxPayStoredPaymentHandler
